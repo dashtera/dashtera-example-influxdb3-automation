@@ -1,0 +1,59 @@
+name: dashtera-example-influxdb3-automation
+
+services:
+  influxdb3:
+    image: influxdb:3.11.4-core
+    restart: unless-stopped
+    command:
+      - influxdb3
+      - serve
+      - --node-id=node0
+      - --object-store=file
+      - --data-dir=/var/lib/influxdb3
+      - --admin-token-file=/run/secrets/admin-token.json
+      - --disable-authz=health,ping
+      - --retention-check-interval=5m
+      # New rows become queryable on each WAL flush (default 1 s).
+      - --wal-flush-interval=100ms
+    # No published port: the gateway's connector reaches InfluxDB on the compose network. The token in secrets/ is
+    # public, so InfluxDB is not reachable from outside Docker.
+    volumes:
+      - influxdb3-data:/var/lib/influxdb3
+      - ./secrets/admin-token.json:/run/secrets/admin-token.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8181/health || exit 1"]
+      interval: 3s
+      retries: 30
+
+  # Plays the recorded engine test run into InfluxDB 3 in real time, in a loop.
+  player:
+    build: ./player
+    restart: unless-stopped
+    depends_on:
+      influxdb3:
+        condition: service_healthy
+    environment:
+      INFLUX_URL: http://influxdb3:8181
+      INFLUX_DB: engine_testcell
+      INFLUX_TOKEN: apiv3_-x0v5mb4gFnO_b3OdZrVF8YbdxKCtNspVr_3ZSWzYUTUa2wQPkSujyEWIs_R1SXyGxbRZiT5ql2ZmPlwtY6eZA
+      RETENTION_PERIOD: 15m
+
+  # Dashtera gateway: connects out to Dashtera and starts the InfluxDB 3 connector as a local container
+  # on this compose network, where it reaches InfluxDB 3 at http://influxdb3:8181.
+  gateway:
+    image: dashtera/gateway:latest
+    restart: unless-stopped
+    depends_on:
+      - influxdb3
+    environment:
+      RUNTIME_NETWORK_MODE: dashtera-example-influxdb3-automation
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./gateway/config:/app/config
+
+volumes:
+  influxdb3-data:
+
+networks:
+  default:
+    name: dashtera-example-influxdb3-automation

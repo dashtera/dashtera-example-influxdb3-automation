@@ -1,0 +1,9 @@
+id = "a78025f2-d645-4358-9b70-7f913160eea7"
+name = "Engine test cell (InfluxDB 3)"
+type = "influxdb3"
+
+[connection]
+host = "http://influxdb3"
+port = 8181
+token = "apiv3_-x0v5mb4gFnO_b3OdZrVF8YbdxKCtNspVr_3ZSWzYUTUa2wQPkSujyEWIs_R1SXyGxbRZiT5ql2ZmPlwtY6eZA"
+database = "engine_testcell"
