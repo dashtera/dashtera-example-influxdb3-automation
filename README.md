@@ -5,6 +5,8 @@ program around the clock and streams about 5,100 rows per second into InfluxDB 3
 speeds, EGT, thrust, fuel flow, pressures, oil), 5 kHz vibration from four case-mounted accelerometers, and test
 events. The run carries a growing fan imbalance, so fan vibration climbs until the limit alarm fires.
 
+https://github.com/user-attachments/assets/812883dc-7969-4578-b2ad-cf32a4063132
+
 This repository runs InfluxDB 3 Core and the data player on your own machine with Docker Compose, and connects them to
 [Dashtera](https://dashtera.com/) through the Dashtera gateway. Then build your own dashboard from it. Below is the
 one we built.
