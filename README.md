@@ -8,7 +8,7 @@ events. The run carries a growing fan imbalance, so fan vibration climbs until t
 https://github.com/user-attachments/assets/812883dc-7969-4578-b2ad-cf32a4063132
 
 This repository runs InfluxDB 3 Core and the data player on your own machine with Docker Compose, and connects them to
-[Dashtera](https://dashtera.com/) through the Dashtera gateway. Then build your own dashboard from it. Below is the
+[Dashtera](https://dashtera.com/) through the Dashtera gateway. Then build your own dashboard from it. Above is the
 one we built.
 
 ## Requirements
